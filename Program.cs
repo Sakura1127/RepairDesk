@@ -3,10 +3,9 @@ bool running = true;
 
 while (running)
 {
-    Console.Write("===== RepairDesk 教室報修系統 =====\n1. 新增報修\n2. 列出報修\n0. 離開\n請選擇：");
+    PrintMenu();
     string choice = Console.ReadLine() ?? "";
-
-    if(choice == "1")
+    if (choice == "1")
     {
         Console.Write("請輸入報修內容：");
         string description = Console.ReadLine() ?? "";
@@ -20,7 +19,7 @@ while (running)
             Console.WriteLine("已新增報修");
         }
     }
-    else if(choice  == "2")
+    else if (choice == "2")
     {
         if (tickets.Count == 0)
         {
@@ -28,13 +27,13 @@ while (running)
         }
         else
         {
-            for(int i = 0 ; i < tickets.Count ; i++)
+            for (int i = 0; i < tickets.Count; i++)
             {
                 Console.WriteLine($"{i + 1}. {tickets[i]}");
             }
         }
     }
-    else if(choice == "0")
+    else if (choice == "0")
     {
         Console.WriteLine("再見");
         running = false;
@@ -43,4 +42,13 @@ while (running)
     {
         Console.WriteLine("無效的選項，請重新輸入");
     }
+}
+
+void PrintMenu()
+{
+    Console.WriteLine("===== RepairDesk 教室報修系統 =====");
+    Console.WriteLine("1. 新增報修");
+    Console.WriteLine("2. 列出報修");
+    Console.WriteLine("0. 離開");
+    Console.Write("請選擇：");
 }
