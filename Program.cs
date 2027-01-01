@@ -7,16 +7,7 @@ while (running)
     string choice = ReadInput("請選擇：");
     if (choice == "1")
     {
-        string description = ReadInput("請輸入報修內容：");
-        if (string.IsNullOrWhiteSpace(description))
-        {
-            Console.WriteLine("報修內容不能空白");
-        }
-        else
-        {
-            tickets.Add(description);
-            Console.WriteLine("已新增報修");
-        }
+        AddTicket(tickets);
     }
     else if (choice == "2")
     {
@@ -33,7 +24,7 @@ while (running)
     }
 }
 
-void PrintMenu()
+static void PrintMenu()
 {
     Console.WriteLine("===== RepairDesk 教室報修系統 =====");
     Console.WriteLine("1. 新增報修");
@@ -41,7 +32,7 @@ void PrintMenu()
     Console.WriteLine("0. 離開");
 }
 
-void ListTickets(List<string> tickets)
+static void ListTickets(List<string> tickets)
 {
     if (tickets.Count == 0)
     {
@@ -56,9 +47,23 @@ void ListTickets(List<string> tickets)
     }
 }
 
-string ReadInput(string prompt)
+static string ReadInput(string prompt)
 {
     Console.Write(prompt);
     string input = Console.ReadLine() ?? "";
     return input;
+}
+
+static void AddTicket(List<string> tickets)
+{
+    string description = ReadInput("請輸入報修內容：");
+    if (string.IsNullOrWhiteSpace(description))
+    {
+        Console.WriteLine("報修內容不能空白");
+    }
+    else
+    {
+        tickets.Add(description);
+        Console.WriteLine("已新增報修");
+    }
 }
