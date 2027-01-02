@@ -1,10 +1,12 @@
-﻿List<string> tickets = new List<string>();
+﻿using RepairDesk;
+
+List<string> tickets = new List<string>();
 bool running = true;
 
 while (running)
 {
     PrintMenu();
-    string choice = ReadInput("請選擇：");
+    string choice = ConsoleHelper.ReadInput("請選擇：");
     if (choice == "1")
     {
         AddTicket(tickets);
@@ -47,16 +49,9 @@ static void ListTickets(List<string> tickets)
     }
 }
 
-static string ReadInput(string prompt)
-{
-    Console.Write(prompt);
-    string input = Console.ReadLine() ?? "";
-    return input;
-}
-
 static void AddTicket(List<string> tickets)
 {
-    string description = ReadInput("請輸入報修內容：");
+    string description = ConsoleHelper.ReadInput("請輸入報修內容：");
     if (string.IsNullOrWhiteSpace(description))
     {
         Console.WriteLine("報修內容不能空白");
